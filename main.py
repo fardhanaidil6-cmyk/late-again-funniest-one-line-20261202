@@ -27,6 +27,11 @@ def write_entry(path):
     """Write the excuse to path as UTF-8, with no trailing newline."""
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(LINE)
+    # Read back and verify: a partial or failed write must fail loudly
+    # instead of shipping a truncated entry.
+    with open(path, encoding="utf-8") as fh:
+        if fh.read() != LINE:
+            raise SystemExit("entry.txt did not round-trip intact")
 
 
 def main():
